@@ -1,5 +1,5 @@
 import { createDOMElement } from "@/js/utils.js";
-import { createLevelList } from "@/js/levelTabs.js";
+import createLevelList from "@/js/levelTabs.js";
 
 /**
  * Creates and appends the DOM tree for the game interface.
