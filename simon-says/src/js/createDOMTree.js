@@ -2,7 +2,7 @@ import { createDOMElement } from "@/js/utils.js";
 import createLevelList from "@/js/levelTabs.js";
 import { gameState, newGame } from "@/js/newGame.js";
 import { startGame } from "@/js/startGame.js";
-import { createModal } from "@/js/modal.js";
+import createModal from "@/js/modal.js";
 
 /**
  * Creates and appends the DOM tree for the game interface.
