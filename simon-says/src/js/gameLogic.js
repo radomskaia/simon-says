@@ -24,11 +24,10 @@ function checkGameOver() {
   }
   gameState.isPlaying = false;
   if (gameState.roundCounter !== MAX_ROUND) {
-    // eslint-disable-next-line no-console
-    console.log("Next");
     disabledKeyboard(true);
-    gameState.elements.actionButtons.next.disabled = false;
-    //  @todo активна кнопка NEXT, неактивно все
+    gameState.elements.actionButtons.next.classList.remove("display-none");
+    gameState.elements.actionButtons.repeat.classList.add("display-none");
+    //@todo вывести фидбек о победе
   } else {
     showModalWindow();
   }
@@ -44,14 +43,13 @@ export default function gameLogic(pressedChar) {
   if (!isGuessed && gameState.isMistake) {
     // eslint-disable-next-line no-console
     console.log("Game Over");
-    // eslint-disable-next-line no-console
-    console.log("Game Over");
     showModalWindow();
   }
   if (!isGuessed) {
     gameState.isMistake = true;
     // eslint-disable-next-line no-console
     console.log("Mistake");
+    disabledKeyboard(true);
     //  @todo цветовое выделение и/или сообщение об ошибке
   } else {
     gameState.elements.outputField.textContent += pressedChar;
