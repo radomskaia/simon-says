@@ -62,7 +62,7 @@ function generateSequence() {
   }
   gameState.sequence = gameState.sequenceArray.join("");
   // eslint-disable-next-line no-console
-  console.log(gameState.sequenceArray);
+  console.log("Simon says:", gameState.sequenceArray);
   repeatButton.onclick = () => {
     showSequence(sequenceButtons);
     gameState.isMistake = true;

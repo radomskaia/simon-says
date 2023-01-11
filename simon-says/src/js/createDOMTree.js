@@ -54,7 +54,7 @@ export default function createDOMTree() {
   );
 
   allElements.levelList = createLevelList(
-    ["ease", "medium", "hard"],
+    ["easy", "medium", "hard"],
     allElements,
   );
 
@@ -120,8 +120,6 @@ export default function createDOMTree() {
   );
 
   document.body.append(allElements.container, createModal());
-  // eslint-disable-next-line no-console
-  console.log("modal", gameState.elements.modal);
 
   gameState.elements = {
     keyboardWrapper: allElements.keyboardWrapper,

@@ -8,8 +8,6 @@ const GAME_MESSAGES = {
 };
 
 function showModalWindow() {
-  // eslint-disable-next-line no-console
-  console.log(gameState.elements.modal);
   gameState.elements.modal.text.textContent =
     gameState.sequenceArray.length === 0
       ? GAME_MESSAGES.WIN
@@ -42,14 +40,10 @@ function checkGameOver() {
 export default function gameLogic(pressedChar) {
   const isGuessed = pressedChar === gameState.sequenceArray[0];
   if (!isGuessed && gameState.isMistake) {
-    // eslint-disable-next-line no-console
-    console.log("Game Over");
     showModalWindow();
   }
   if (!isGuessed) {
     gameState.isMistake = true;
-    // eslint-disable-next-line no-console
-    console.log("Mistake");
     disabledKeyboard(true);
     gameState.elements.actionButtons.repeat.classList.add(
       "actionButtonHighlight",
