@@ -120,6 +120,8 @@ export default function createDOMTree() {
   );
 
   document.body.append(allElements.container, createModal());
+  // eslint-disable-next-line no-console
+  console.log("modal", gameState.elements.modal);
 
   gameState.elements = {
     keyboardWrapper: allElements.keyboardWrapper,
@@ -128,5 +130,6 @@ export default function createDOMTree() {
     levelList: allElements.levelList,
     levelInputs: allElements.levelInputs,
     outputField: allElements.outputField,
+    modal: gameState.elements.modal,
   };
 }
