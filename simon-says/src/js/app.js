@@ -4,6 +4,6 @@ import newGame from "./newGame.js";
 
 export default function app() {
   createDOMTree();
-  newGame();
   keyboard();
+  newGame();
 }
