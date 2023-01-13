@@ -17,6 +17,7 @@ const elementsDOM = {
   modal: {},
   outputField: null,
   roundCounter: null,
+  roundWrapper: null,
 };
 
 export default elementsDOM;
