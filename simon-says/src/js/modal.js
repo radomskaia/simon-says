@@ -1,8 +1,19 @@
-import createDOMElement from "@/js/utils.js";
+import { createActionButton, createDOMElement } from "@/js/utils.js";
 import newGame from "@/js/newGame.js";
 import elementsDOM from "@/js/elementsDOM.js";
+import gameState from "@/js/gameState.js";
+import { GAME_MESSAGES } from "@/js/gameConstants.js";
 
-export default function createModal() {
+export function showModalWindow() {
+  elementsDOM.modal.text.textContent =
+    gameState.sequenceArray.length === 0
+      ? GAME_MESSAGES.WIN
+      : GAME_MESSAGES.LOSE;
+  elementsDOM.modal.word.textContent = gameState.sequence.toUpperCase();
+  elementsDOM.modal.modal.showModal();
+}
+
+export function createModal() {
   const modal = createDOMElement({
     tagName: "dialog",
     classList: [
@@ -18,11 +29,11 @@ export default function createModal() {
     classList: ["closeButton"],
     textContent: "❌",
   });
-  const modalButton = createDOMElement({
-    tagName: "button",
-    classList: ["button", "actionButton"],
-    textContent: "New Game",
+  const modalButton = createActionButton("newGame", () => {
+    modal.close();
+    newGame();
   });
+
   const modalText = createDOMElement({
     tagName: "p",
   });
@@ -36,7 +47,6 @@ export default function createModal() {
   modalText2.append(secretWord);
 
   modal.append(closeButton, modalText, modalText2, modalButton);
-  document.body.append(modal);
 
   closeButton.addEventListener("click", () => modal.close());
   modalButton.addEventListener("click", () => {
@@ -44,11 +54,9 @@ export default function createModal() {
     newGame();
   });
 
-  elementsDOM.modal = {
+  return {
     modal,
     text: modalText,
     word: secretWord,
   };
-
-  return modal;
 }
